@@ -201,7 +201,7 @@ app.MapPost("/sessions/{id}/wait", async (string id, HttpRequest req, Cancellati
     catch (Exception ex) { return Results.Problem(ex.Message, statusCode: 502); }
 });
 
-app.MapGet("/sessions/{id}/html", async (string id, CancellationToken ct) =>
+app.MapGet("/sessions/{id}/html", async (string id) =>
 {
     var s = Get(id);
     if (s is null) return Results.NotFound();
@@ -209,7 +209,7 @@ app.MapGet("/sessions/{id}/html", async (string id, CancellationToken ct) =>
     catch (Exception ex) { return Results.Problem(ex.Message, statusCode: 502); }
 });
 
-app.MapGet("/sessions/{id}/screenshot", async (string id, CancellationToken ct) =>
+app.MapGet("/sessions/{id}/screenshot", async (string id) =>
 {
     var s = Get(id);
     if (s is null) return Results.NotFound();
@@ -217,7 +217,7 @@ app.MapGet("/sessions/{id}/screenshot", async (string id, CancellationToken ct) 
     catch (Exception ex) { return Results.Problem(ex.Message, statusCode: 502); }
 });
 
-app.MapGet("/sessions/{id}/cookies", async (string id, CancellationToken ct) =>
+app.MapGet("/sessions/{id}/cookies", async (string id) =>
 {
     var s = Get(id);
     if (s is null) return Results.NotFound();
